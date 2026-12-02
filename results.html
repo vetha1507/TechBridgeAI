@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technology Results | TechBridge AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <span>✦</span> TechBridge <span>AI</span>
+    </a>
+
+    <a href="understanding.html" class="back-link" id="resultsBack">
+        ← Back
+    </a>
+</header>
+
+<main class="results-page">
+<div class="results-heading">
+
+    <h1 id="resultsTitle">
+        Technologies for Your <span>Business</span>
+    </h1>
+
+    <p id="resultsDescription">
+        We found technologies related to your business challenge.
+    </p>
+
+</div>
+
+        <h1 id="resultsTitle">
+            Technologies for Your <span>Business</span>
+        </h1>
+
+        <p id="resultsDescription">
+            We found technologies related to your business challenge.
+        </p>
+    </div>
+
+    <div class="search-summary">
+
+        <div>
+            <span id="summaryCategoryLabel">BUSINESS CATEGORY</span>
+            <strong id="summaryCategory"></strong>
+        </div>
+
+        <div>
+            <span id="summaryProblemLabel">YOUR PROBLEM</span>
+            <strong id="summaryProblem"></strong>
+        </div>
+
+    </div>
+
+    <div class="catalogue-heading">
+        <div>
+            <span class="section-label" id="catalogueLabel">
+                TECHNOLOGY DISCOVERY
+            </span>
+            <h2 id="matchHeading">Top Technology Matches</h2>
+        </div>
+
+        <span class="sample-badge" id="sampleBadge">
+            SAMPLE CATALOGUE
+        </span>
+    </div>
+
+    <div id="technologyResults" class="technology-grid"></div>
+
+    <div id="noMatchBox" class="no-match-box" style="display:none;">
+
+        <div class="no-match-icon">🔍</div>
+
+        <h2 id="noMatchTitle">No Suitable Technology Found</h2>
+
+        <p id="noMatchDescription">
+            We could not find a suitable direct technology match.
+            Your business requirement has been saved as an unmet demand.
+        </p>
+
+        <div class="no-match-actions">
+            <button class="alternate-solutions-button"
+                    id="alternateButton"
+                    onclick="toggleAlternateSolutions(this)">
+                View Alternate Solutions
+            </button>
+
+            <button class="primary-button" onclick="saveAndContinueDemand()"
+                    id="demandButton">
+                Save as Unmet Demand →
+            </button>
+        </div>
+
+        <div id="alternateSolutions" class="alternate-solutions" style="display:none;">
+            <div class="alternate-solutions-heading">
+                <h3 id="alternateTitle">Alternate Solutions</h3>
+                <p id="alternateDescription">
+                    These are related approaches from the sample catalogue that may be useful for exploration.
+                </p>
+            </div>
+            <div id="alternateSolutionsGrid" class="alternate-solutions-grid"></div>
+        </div>
+
+    </div>
+
+    <div class="results-footer">
+        <p id="resultsDisclaimer">
+            These are sample catalogue records for prototype demonstration.
+            Verify technology details with the official institution before making decisions.
+        </p>
+    </div>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

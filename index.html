@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechBridge AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <span>✦</span> TechBridge <span>AI</span>
+    </a>
+
+   <div class="header-right">
+    <div class="nav-label" id="navLabel">TECHNOLOGY DISCOVERY PLATFORM</div>
+
+    <a href="unmet-demand.html" class="nav-label">
+        Unmet Demand
+    </a>
+
+    <select id="homeLanguage" class="language-selector"
+            onchange="changeLanguage(this.value)">
+        <option value="English">English</option>
+        <option value="Tamil">தமிழ்</option>
+    </select>
+</div>
+</header>
+
+<main class="home-page">
+
+    <section class="hero-left">
+
+        <div class="hero-tag">
+            <span class="live-dot"></span>
+            <span id="heroTag">SMART TECHNOLOGY DISCOVERY</span>
+        </div>
+
+        <h1 id="heroTitle">
+            Every Business<br>
+            Problem Has a<br>
+            <span>Technology Behind It.</span>
+        </h1>
+
+        <p class="hero-description" id="heroDescription">
+            Discover innovative solutions from public research
+            laboratories. Simply describe your business challenge
+            and let TechBridge AI help you find the right technology.
+        </p>
+
+        <button class="primary-button" id="findButton"
+                onclick="window.location.href='problem.html'">
+            Find Your Technology <span>→</span>
+        </button>
+
+        <p class="language-note" id="languageNote">
+            🌐 Supports English and Tamil
+        </p>
+
+    </section>
+
+    <section class="hero-right">
+
+        <div class="visual-background"></div>
+
+        <div class="main-visual-card">
+
+            <div class="visual-top">
+                <span id="visualTitle">TECHNOLOGY DISCOVERY</span>
+                <span class="visual-status" id="visualStatus">● ACTIVE</span>
+            </div>
+
+            <div class="visual-center">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <div class="central-icon">✦</div>
+
+                <div class="floating-icon icon-one">⚙️</div>
+                <div class="floating-icon icon-two">🔬</div>
+                <div class="floating-icon icon-three">💡</div>
+            </div>
+
+            <div class="visual-text">
+                <h3 id="visualHeading">From Problem to Possibility</h3>
+                <p id="visualDescription">
+                    Connecting everyday business challenges
+                    with research and innovation.
+                </p>
+            </div>
+
+            <div class="visual-divider"></div>
+
+            <div class="visual-process">
+                <div>
+                    <span>01</span>
+                    <strong id="processOne">Problem</strong>
+                </div>
+
+                <b>→</b>
+
+                <div>
+                    <span>02</span>
+                    <strong id="processTwo">Discovery</strong>
+                </div>
+
+                <b>→</b>
+
+                <div>
+                    <span>03</span>
+                    <strong id="processThree">Solution</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="home-footer">
+    <span>TechBridge AI</span>
+    <span id="footerText">
+        Tell Us Your Problem, We Find a Lab Technology.
+    </span>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

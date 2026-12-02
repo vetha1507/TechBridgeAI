@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Understanding | TechBridge AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <span>✦</span> TechBridge <span>AI</span>
+    </a>
+
+    <a href="problem.html" class="back-link" id="backLink">
+        ← Edit Problem
+    </a>
+</header>
+
+<main class="understanding-page">
+
+    <div class="understanding-card">
+
+
+        <div class="under-icon">✦</div>
+
+        <h1 id="underTitle">
+            Understanding Your <span>Problem</span>
+        </h1>
+
+        <p class="under-description" id="underDescription">
+            Let's check what TechBridge AI understood from your
+            business challenge.
+        </p>
+
+        <div class="original-box">
+            <div class="box-label" id="originalLabel">
+                YOUR ORIGINAL PROBLEM
+            </div>
+
+            <p id="originalProblem"></p>
+        </div>
+
+        <div class="analysis-heading" id="analysisHeading">
+            PROBLEM ANALYSIS
+        </div>
+
+        <div class="analysis-item">
+            <div class="analysis-icon">🏭</div>
+            <div>
+                <span id="categoryLabel">Business Category</span>
+                <h3 id="categoryValue">Analysing...</h3>
+            </div>
+        </div>
+
+        <div class="analysis-item">
+            <div class="analysis-icon">🎯</div>
+            <div>
+                <span id="challengeLabel">Main Challenge</span>
+                <h3 id="challengeValue">Analysing...</h3>
+            </div>
+        </div>
+
+        <div class="analysis-item">
+            <div class="analysis-icon">⚙️</div>
+            <div>
+                <span id="improvementLabel">Required Improvement</span>
+                <h3 id="improvementValue">Analysing...</h3>
+            </div>
+        </div>
+
+        <div class="keywords-box">
+            <div class="box-label" id="keywordsLabel">
+                IDENTIFIED KEYWORDS
+            </div>
+
+            <div id="keywordList" class="keyword-list"></div>
+        </div>
+
+        <div class="under-note" id="underNote">
+            Please review the analysis. You can go back and edit
+            your problem if anything is incorrect.
+        </div>
+
+        <button class="primary-button under-button"
+                id="confirmButton"
+                onclick="confirmUnderstanding()">
+            Confirm & Find Technologies →
+        </button>
+
+    </div>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

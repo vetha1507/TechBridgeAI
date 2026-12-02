@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Describe Your Problem | TechBridge AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <span>✦</span> TechBridge <span>AI</span>
+    </a>
+
+    <a href="index.html" class="back-link" id="backLink">
+        ← Back to Home
+    </a>
+</header>
+
+<main class="problem-page">
+
+    <div class="problem-card">
+
+       
+
+        <h1 id="problemTitle">
+            Describe Your <span>Business Problem</span>
+        </h1>
+
+        <p class="problem-description" id="problemDescription">
+            Tell us about the challenge you face.
+            We'll help you discover relevant technologies
+            from research laboratories.
+        </p>
+
+        <label for="language" id="languageLabel">
+            Choose Your Language
+        </label>
+
+        <select id="language">
+            <option value="English">English</option>
+            <option value="Tamil">தமிழ்</option>
+        </select>
+
+        <label for="problem" id="problemLabel">
+            What problem are you facing?
+        </label>
+
+        <textarea
+            id="problem"
+            placeholder="Example: We need too many workers to wash turmeric. We are looking for a machine that can reduce manual work..."
+            rows="6"></textarea>
+
+        <div class="input-hint" id="inputHint">
+            Describe your problem in simple words. Include what you
+            want to improve or achieve.
+        </div>
+
+        <button class="primary-button submit-button"
+                id="continueButton"
+                onclick="submitProblem()">
+            Continue to AI Understanding →
+        </button>
+
+        <div id="error-message"></div>
+
+    </div>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
