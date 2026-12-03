@@ -153,6 +153,30 @@
 
         let categoryChart = null;
 
+        function getDemandCategory(item) {
+            const category = String(item.category || "").trim();
+            const problem = String(item.problem || "");
+            const isUnclassified = !category ||
+                /no close|unclassified|uncategorized|அதிகாரப்பூர்வப் பொருத்தம் இல்லை/i.test(category);
+
+            if (!isUnclassified) {
+                return category;
+            }
+
+            const categoryRules = [
+                { name: "Textile", pattern: /\b(textile|fabric|dyeing|weaving)\b|நெசவு|துணி/i },
+                { name: "Dairy", pattern: /\b(dairy|milk)\b|பால்|பால்வளம்/i },
+                { name: "Food Processing", pattern: /\b(food|rice|fruit|fruits|vegetable|vegetables|grain|spice|carrot|turmeric)\b|உணவு|அரிசி|பழம்|காய்கறி|மஞ்சள்/i },
+                { name: "Agriculture", pattern: /\b(agriculture|agricultural|farm|crop|harvest|seed)\b|விவசாயம்|பயிர்|விதை/i },
+                { name: "Waste Management", pattern: /\b(plastic waste|waste segregation|waste sorting)\b|கழிவு/i },
+                { name: "Water Treatment", pattern: /\b(wastewater|waste water|effluent|sewage|water treatment|water reuse)\b|தண்ணீர்|கழிவுநீர்/i },
+                { name: "Manufacturing", pattern: /\b(manufacturing|manufacture|factory|metal|industrial)\b|உற்பத்தி|தொழிற்சாலை/i }
+            ];
+
+            const matchedCategory = categoryRules.find(rule => rule.pattern.test(problem));
+            return matchedCategory ? matchedCategory.name : category || "Uncategorized";
+        }
+
         function loadDashboard() {
 
             const demands = JSON.parse(
@@ -166,7 +190,7 @@
 
             demands.forEach(function(item) {
 
-                const category = item.category || "Uncategorized";
+                const category = getDemandCategory(item);
 
                 categoryCounts[category] =
                     (categoryCounts[category] || 0) + 1;
@@ -199,60 +223,78 @@
                     return item[1];
                 });
 
-                const ctx = document
-                    .getElementById("categoryChart")
-                    .getContext("2d");
+                const palette = [
+                    "#B95C8A",
+                    "#8E6A98",
+                    "#DDA1BF",
+                    "#C7A7CA",
+                    "#7D4C78",
+                    "#E4C9DD",
+                    "#A95382",
+                    "#B68ABD",
+                    "#6F536F",
+                    "#E9B8D3"
+                ];
+                const colors = labels.map(function(_, index) {
+                    if (index < palette.length) {
+                        return palette[index];
+                    }
 
-                if (categoryChart) {
-                    categoryChart.destroy();
-                }
+                    return `hsl(${(315 + index * 137.5) % 360}, 38%, ${48 + (index % 3) * 9}%)`;
+                });
 
-                categoryChart = new Chart(ctx, {
+                if (typeof Chart === "undefined") {
+                    chartContainer.style.display = "none";
+                    emptyChart.textContent = "Category chart is unavailable.";
+                    emptyChart.style.display = "block";
+                } else {
+                    const ctx = document
+                        .getElementById("categoryChart")
+                        .getContext("2d");
 
-                    type: "doughnut",
+                    if (categoryChart) {
+                        categoryChart.destroy();
+                    }
 
-                    data: {
-                        labels: labels,
+                    categoryChart = new Chart(ctx, {
 
-                        datasets: [{
-                            label: "Saved Problems",
-                            data: values,
+                        type: "doughnut",
 
-                            backgroundColor: [
-                                "#B95C8A",
-                                "#8E6A98",
-                                "#DDA1BF",
-                                "#C7A7CA",
-                                "#7D4C78",
-                                "#E4C9DD"
-                            ],
+                        data: {
+                            labels: labels,
 
-                            borderWidth: 2,
-                            borderColor: "#ffffff"
-                        }]
-                    },
+                            datasets: [{
+                                label: "Saved Problems",
+                                data: values,
+                                backgroundColor: colors,
 
-                    options: {
+                                borderWidth: 2,
+                                borderColor: "#ffffff"
+                            }]
+                        },
 
-                        responsive: true,
-                        maintainAspectRatio: false,
+                        options: {
 
-                        plugins: {
-                            legend: {
-                                position: "bottom"
-                            },
+                            responsive: true,
+                            maintainAspectRatio: false,
 
-                            tooltip: {
-                                callbacks: {
-                                    label: function(context) {
-                                        return context.label + ": " +
-                                            context.raw + " problems";
+                            plugins: {
+                                legend: {
+                                    position: "bottom"
+                                },
+
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            return context.label + ": " +
+                                                context.raw + " problems";
+                                        }
                                     }
                                 }
                             }
                         }
-                    }
-                });
+                    });
+                }
 
             }
 

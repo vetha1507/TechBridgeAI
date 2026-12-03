@@ -1416,26 +1416,16 @@ function saveUnmetDemand(problem, category) {
         localStorage.getItem("unmetDemands") || "[]"
     );
 
-    const alreadyExists = demands.some(item =>
-        String(item.problem).toLowerCase() === problem.toLowerCase()
+    demands.push({
+        problem: problem,
+        category: category,
+        date: new Date().toLocaleDateString()
+    });
+
+    localStorage.setItem(
+        "unmetDemands",
+        JSON.stringify(demands)
     );
-
-    if (!alreadyExists) {
-
-        demands.push({
-
-            problem: problem,
-            category: category,
-            date: new Date().toLocaleDateString()
-
-        });
-
-        localStorage.setItem(
-            "unmetDemands",
-            JSON.stringify(demands)
-        );
-
-    }
 
 }
 
@@ -1458,7 +1448,7 @@ function saveAndContinueDemand() {
 
     alert(t.savedMessage);
 
-    window.location.href = "index.html";
+    window.location.href = "unmet-demand.html";
 
 }
 
